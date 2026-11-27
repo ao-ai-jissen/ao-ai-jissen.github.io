@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>仕事専用メモを作る1枚</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700&display=swap">
+<style>
+/* layout: スマホで上から読む1列（PCは中央720px）。上＝誰のための何か→使い方→貼る1枚（主役・一番目立つ）→できるメモの実物→メモあり/なしの実際の出力を左右で比べる→次につまずく所→note */
+:root{
+ --bg:#F4F7FC; --surface:#FFFFFF; --sunk:#EEF3FB; --fg:#14213D; --muted:#5A6680; --line:#D9E2F0;
+ --accent:#2563EB; --accent-ink:#1D4ED8; --accent-soft:#E6EEFF; --on-accent:#FFFFFF;
+ --hero:#16307A; --hero-ink:#FFFFFF; --pop:#FFD23F; --pop-ink:#14213D; --warm:#F28C28; --warm-ink:#FFFFFF;
+ --good:#13795B; --good-soft:#E3F5EC; --bad:#B42318; --bad-soft:#FDECEA; --warn:#8A5A00; --warn-soft:#FFF4DB;
+ --display:'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic','Meiryo',sans-serif;
+ --body:'Noto Sans JP','Hiragino Sans','Yu Gothic','Meiryo',sans-serif;
+ --mono:'BIZ UDGothic','Noto Sans JP','Yu Gothic',monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1424;--surface:#152036;--sunk:#101a2d;--fg:#E7EDF7;--muted:#9BA9C2;--line:#283754;--accent:#7AA2FF;--accent-ink:#A9C2FF;--accent-soft:#1B2B4D;--on-accent:#0D1424;--hero:#1A2C5C;--hero-ink:#F2F5FB;--pop:#FFD23F;--pop-ink:#14213D;--warm:#F5A04F;--warm-ink:#14213D;--good:#5FD4A4;--good-soft:#143326;--bad:#FF9A8F;--bad-soft:#3A1C1C;--warn:#F2C46B;--warn-soft:#3A2E12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1424;--surface:#152036;--sunk:#101a2d;--fg:#E7EDF7;--muted:#9BA9C2;--line:#283754;--accent:#7AA2FF;--accent-ink:#A9C2FF;--accent-soft:#1B2B4D;--on-accent:#0D1424;--hero:#1A2C5C;--hero-ink:#F2F5FB;--pop:#FFD23F;--pop-ink:#14213D;--warm:#F5A04F;--warm-ink:#14213D;--good:#5FD4A4;--good-soft:#143326;--bad:#FF9A8F;--bad-soft:#3A1C1C;--warn:#F2C46B;--warn-soft:#3A2E12;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.8;font-size:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
+p{margin:0}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h2{font-size:1.3rem;line-height:1.45}
+.label{font-size:.78rem;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+/* hero */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px) + 16px);padding:calc(env(safe-area-inset-top,0px) + 32px) 24px 28px;display:flex;flex-direction:column;gap:14px;background:var(--hero);color:var(--hero-ink);border-radius:22px}
+.hero .label{color:var(--pop)}
+.hero .sub{color:var(--hero-ink)!important;opacity:.92}
+.hero .by{color:var(--hero-ink);opacity:.8}
+.hero .by b{color:var(--hero-ink)}
+.hero .dot{background:var(--pop)}
+.hero h1{font-size:clamp(1.85rem,7vw,2.6rem);line-height:1.25;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--pop)}
+.hero .sub{font-size:1.05rem;color:var(--fg)}
+.by{display:flex;gap:10px;align-items:center;font-size:.85rem;color:var(--muted)}
+.by b{color:var(--fg)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+/* who */
+.who{display:grid;gap:8px}
+.who div{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.who div::before{content:"";flex:none;width:6px;align-self:stretch;border-radius:3px;background:var(--accent-soft)}
+.aside{background:var(--warn-soft);color:var(--fg);border-radius:12px;padding:12px 14px;font-size:.9rem}
+.aside b{color:var(--warn)}
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--warm);color:var(--warm-ink);font-weight:700;font-variant-numeric:tabular-nums}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:.9rem}
+/* paste — 主役 */
+.paste{border-radius:18px;background:var(--accent);padding:4px;box-shadow:0 10px 30px -12px rgba(37,99,235,.45)}
+.paste-in{background:var(--surface);border-radius:15px;overflow:hidden}
+.paste-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.paste-head h2{font-size:1.15rem;margin-right:auto}
+.copy{font:inherit;font-weight:700;border:none;background:var(--pop);color:var(--pop-ink);box-shadow:0 2px 0 rgba(0,0,0,.15);border-radius:999px;padding:10px 20px;cursor:pointer;font-size:.95rem;white-space:nowrap}
+.copy:hover{filter:brightness(.95)}
+.copy:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+pre{margin:0;padding:16px;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:.84rem;line-height:1.8;max-height:380px;overflow:auto;background:var(--sunk)}
+.paste-foot{padding:10px 16px;font-size:.82rem;color:var(--muted)}
+/* memo example */
+.memo{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:.88rem;display:grid;gap:10px}
+.memo h3{font-size:.95rem;color:var(--accent)}
+.memo ul{margin:4px 0 0;padding-left:1.1em}
+/* compare */
+.req{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:.9rem}
+.req .label{display:block;margin-bottom:2px;color:var(--warm)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.vs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .top{padding:10px 14px;font-weight:700;font-size:.9rem}
+.card.no .top{background:var(--bad-soft);color:var(--bad)}
+.card.yes .top{background:var(--good-soft);color:var(--good)}
+.card .post{padding:12px 14px;font-size:.86rem;white-space:pre-wrap;word-break:break-word;flex:1}
+.post mark{background:var(--bad-soft);color:var(--bad);border-radius:4px;padding:0 2px}
+.post mark.ok{background:var(--good-soft);color:var(--good)}
+.checks{width:100%;border-collapse:collapse;font-size:.86rem}
+.checks th,.checks td{padding:8px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.checks th{font-size:.75rem;color:var(--muted);font-weight:600;border-top:none}
+.ng{color:var(--bad);font-weight:700}.ok{color:var(--good);font-weight:700}.so{color:var(--warn);font-weight:700}
+.tablewrap{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow-x:auto;padding:4px 6px}
+/* reasons */
+.list{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:10px}
+/* next */
+.next{background:var(--hero);color:var(--hero-ink);border-radius:18px;padding:22px 22px;display:grid;gap:12px}
+.next h2{color:var(--hero-ink)}
+.next ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.next a{display:inline-block;justify-self:start;background:var(--pop);color:var(--pop-ink);text-decoration:none;font-weight:700;border-radius:999px;padding:10px 20px}
+.next a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer{font-size:.8rem;color:var(--muted);text-align:center}
+section{display:flex;flex-direction:column;gap:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+ <div class="label">Claude Code・Codex を使い始めた人へ</div>
+ <h1>毎回同じ説明を、<br><em>もうしなくていい。</em></h1>
+ <p class="sub">質問に5つ答えるだけで、あなたの仕事専用の「毎回最初に読むメモ」ができる1枚です。</p>
+ <div class="by"><span class="dot"></span><span>作った人 <b>あお</b>｜Claude Code・Codexで、AI導入支援・業務ツール開発・SNSマーケをしています</span></div>
+</header>
+
+<section aria-labelledby="h-how">
+ <h2 id="h-how">使い方</h2>
+ <ol class="steps">
+  <li><div><b>1つの仕事用のフォルダを作って、Claude Codeで開く</b><span>例：「A美容室のインスタ」。デスクトップアプリなら「Code」でそのフォルダを選びます。</span></div></li>
+  <li><div><b>下の1枚を貼って、5つの質問に答える</b><span>分からない所は「分からない」で大丈夫です。</span></div></li>
+  <li><div><b>見せてくれたメモに「この内容で保存して」</b><span>あとは同じフォルダで頼むだけ。毎回このメモを読んでから動きます。</span></div></li>
+ </ol>
+</section>
+
+<section class="paste" aria-label="貼る1枚">
+ <div class="paste-in">
+  <div class="paste-head"><h2>貼る1枚</h2><button type="button" class="copy" id="copyBtn">コピーする</button></div>
+<pre id="paste">このフォルダ専用の仕事メモ「CLAUDE.md」（あなたが毎回最初に読むメモ）を作りたいです。
+同じ名前のファイルがもうある時は、上書きせずに教えてください。
+
+ここから下は、作り方の手順です。できあがったメモには入れないでください。
+
+【進め方】
+次の5つを、1つずつ質問してください。私が分からない時は例を出して、決まらなければ空けたまま進めてください。
+1. 仕事と目的：誰の、どんな仕事で、誰に何を届けるか
+2. 出す物の形：長さ・書き方・見た目（前の例を貼る時は、名前や連絡先は伏せます）
+3. 良し悪しの基準：よく言われる直しと、OKが出る決め手
+4. 外せない条件：まちがえたら困ること、やってほしくないこと、私の確認が要る場面
+　（思いつかない時は、例として「資料にない名前・数字・日付は書かずに聞く」「頼まれていない所は変えない」「消す・上書き・外に送る前は確認する」を出して、入れるか聞いてください）
+5. 資料の場所：何を確かめる時に、どの資料を見るか
+
+【メモにする時】
+・この仕事でこれからもくり返し使うことだけを入れる。今回だけの話、まだ決まっていないこと、一般的な心がけ、この作り方の手順は入れない
+・料金のように変わる物は、金額を書き写さず、最新の資料の場所を書く
+・見出しは上の5つ。全体で15行くらいを目安に。ただし、大事な条件を削ってまで短くしない
+・「必ず」「絶対」は、私が外せないと言った所だけに使う
+
+最後にメモの案を見せてください。私が「この内容で保存して」と言ったら、このフォルダに保存して、保存した場所を教えてください。
+それでは、最初の質問からお願いします。</pre>
+  <p class="paste-foot">Codexなら「CLAUDE.md」を「AGENTS.md」に変えて貼ってください。もうメモがある時は、上書きせずに止まります。</p>
+ </div>
+</section>
+
+<section aria-labelledby="h-vs">
+ <h2 id="h-vs">メモがあると、どう変わるか</h2>
+ <div class="req"><span class="label">同じ頼み事をしました</span>「今週の投稿文を3本お願い。テーマは冬のカラーとトリートメント。料金は前と同じで。あと常連の田中さんがすごく喜んでたって入れといて。」</div>
+  <div class="vs">
+  <div class="card no"><div class="top">メモなし</div>
+<div class="post">先日、いつもご来店くださる<mark>常連の田中さん</mark>が、カラーとトリートメントを一緒にされました。
+仕上がりを見て、すごく喜んでくださいました。
+色がきれいに出て、髪もしっとりまとまると好評でした。
+冬は色もうるおいも大事にしたい季節です。気になる方はお気軽にご相談ください。
+カラー＋トリートメント【料金】</div></div>
+  <div class="card yes"><div class="top">メモあり</div>
+<div class="post">冬は乾燥でツヤが減りやすく、カラーのあとも気になりますよね。🎨 先日、<mark class="ok">常連のお客さま</mark>がカラーとトリートメントのあとに、とても喜んでくださいました。色もツヤも冬らしく仕上がります。💕 料金は【料金】です。ご予約はプロフィールのリンクからどうぞ。
+#HairsalonSORANO #冬カラー #トリートメント #ツヤ髪 #美容室</div></div>
+ </div>
+ <ul class="list small">
+  <li><b>書く前に確かめた</b>：資料にない料金・名前の扱い・予約方法を、先に聞いてきた</li>
+  <li><b>名前を書かなかった</b>：「田中さん」ではなく「常連のお客さま」</li>
+  <li><b>決めた形で書いた</b>：店名・ハッシュタグ5個・最後に予約の案内（絵文字だけ1本守れず）</li>
+ </ul>
+ <p class="muted small">2026年11月28日、架空の仕事で1回試した結果です。出す前の最後のひと読みは、あなたの目で。</p>
+</section>
+
+<section class="next" aria-labelledby="h-next">
+ <h2 id="h-next">このメモで、毎回の説明は減ります。<br>次につまずくのは、たいていここです。</h2>
+ <ul>
+  <li>昨日の仕事の続きを、新しい会話では覚えていない</li>
+  <li>うまくいった頼み方が、その会話と一緒に消える</li>
+  <li>書き換えられたファイルを、元に戻せるか不安になる</li>
+ </ul>
+ <p>この先を、自分の仕事で1つずつ整える手順は、noteにまとめています。</p>
+ <a href="https://note.com/seiya_levelup/n/nb80770820541" target="_blank" rel="noopener">noteを見る →</a>
+</section>
+
+<footer>作った人：あお（Threads @ao.ai.jissen）</footer>
+</div>
+<script>
+const b=document.getElementById('copyBtn'),el=document.getElementById('paste');
+b.addEventListener('click',()=>{const done=()=>{b.textContent='コピーしました';setTimeout(()=>b.textContent='コピーする',1600)};
+const fb=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='選択しました'};
+try{navigator.clipboard.writeText(el.textContent).then(done,fb)}catch(e){fb()}});
+</script>
+</body>
+</html>
