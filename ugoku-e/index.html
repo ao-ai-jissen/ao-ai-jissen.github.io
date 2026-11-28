@@ -3,35 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>文字で動く絵をAIに作らせる頼み方</title>
+<title>動く絵の頼み方集｜文字で動く絵をAIに作らせる</title>
 <meta name="robots" content="noindex">
 <style>
-:root{--bg:#07090f;--surface:#101522;--sunk:#0b0f1a;--fg:#e9eef8;--muted:#9aa6bd;--line:#232c40;--cyan:#3cf0ff;--cyan-soft:#0f2a33;--pop:#ffd23f;--bad:#ff8f86}
+:root{--bg:#07090f;--surface:#101522;--sunk:#0b0f1a;--fg:#e9eef8;--muted:#9aa6bd;--line:#232c40;--cyan:#3cf0ff;--cyan-soft:#0f2a33;--pop:#ffd23f}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:'Hiragino Sans','Yu Gothic','Meiryo',sans-serif;line-height:1.8;font-size:16px;padding:0 max(16px,env(safe-area-inset-left,0px)) 64px}
 .wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
-h1,h2{margin:0;line-height:1.4}
+h1,h2,h3{margin:0;line-height:1.4}
 p{margin:0}
 .hero{margin-top:16px;padding:32px 22px 26px;border-radius:20px;background:radial-gradient(120% 90% at 50% 0%,#12324a 0%,#07090f 70%);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .hero .label{color:var(--cyan);font-size:.8rem;font-weight:700;letter-spacing:.1em}
 .hero h1{font-size:clamp(1.6rem,6.5vw,2.3rem)}
 .hero h1 em{font-style:normal;color:var(--cyan)}
 .hero .sub{color:var(--muted)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;background:var(--surface)}
+.toc a b{color:var(--cyan)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
 .first{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan-soft),0 0 28px rgba(60,240,255,.12)}
 .first h2{color:var(--cyan)}
 .step{display:flex;gap:12px;align-items:flex-start}
 .num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--cyan);color:#07090f;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.tag{color:var(--cyan);font-size:.8rem;font-weight:700;letter-spacing:.08em}
 pre{margin:0;white-space:pre-wrap;word-break:break-word;background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:16px;font-family:'BIZ UDGothic','Consolas',monospace;font-size:.88rem;line-height:1.75;color:#d7e3f5}
 button{appearance:none;border:0;border-radius:999px;background:var(--cyan);color:#07090f;font-weight:700;font-size:1rem;padding:12px 20px;cursor:pointer;align-self:flex-start}
-button:active{transform:translateY(1px)}
 .muted{color:var(--muted)}
 .small{font-size:.86rem}
 img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
-ul{margin:0;padding-left:1.2em}
-li{margin:4px 0}
 .fix{border-left:3px solid var(--pop);padding-left:12px}
 .fix b{color:var(--pop)}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;color:var(--muted);font-size:.9rem}
+details[open] summary{margin-bottom:10px}
 footer{color:var(--muted);font-size:.82rem;text-align:center}
 </style>
 </head>
@@ -40,20 +44,28 @@ footer{color:var(--muted);font-size:.82rem;text-align:center}
 
 <header class="hero">
 <p class="label">LINE特典</p>
-<h1>文字で<em>動く絵</em>を<br>AIに作らせる頼み方</h1>
-<p class="sub">下の文を Claude Code に貼るだけ。夜の富士山が、下で打たれるコードと一緒に組み上がる縦長の動画ができます。動画を作るAIは使いません。</p>
+<h1><em>動く絵</em>の頼み方集</h1>
+<p class="sub">文の通りに Claude Code に貼るだけで、下で打たれるコードと一緒に絵が組み上がっていく縦長の動画ができます。動画を作るAIは使いません。3つとも、何も知らない状態の Claude Code で試して、作れることを確かめた文です。</p>
 </header>
+
+<nav class="toc" aria-label="頼み方の一覧">
+<a href="#fuji"><b>1</b> 逆さ富士</a>
+<a href="#xmas"><b>2</b> クリスマス</a>
+<a href="#tree3d"><b>3</b> 3Dで回るツリー</a>
+</nav>
 
 <section class="card first">
 <h2>まず、これだけ</h2>
-<div class="step"><span class="num">1</span><p>下の「頼み方をコピー」を押す</p></div>
+<div class="step"><span class="num">1</span><p>作りたい物の「頼み方をコピー」を押す</p></div>
 <div class="step"><span class="num">2</span><p>Claude Code に貼って送る</p></div>
-<div class="step"><span class="num">3</span><p>できあがるまで待つ（試したときは3〜8分でした）</p></div>
+<div class="step"><span class="num">3</span><p>できあがるまで待つ（試したときは3〜9分でした）</p></div>
+<p class="muted small">Python・numpy・Pillow・ffmpeg が入っていない時は、Claude Code が入れ方を聞いてきます。</p>
 </section>
 
-<section class="card">
-<h2>頼み方（そのまま貼る文）</h2>
-<pre id="prompt">Pythonだけで、縦長（1080×1920）・22秒の動画を作って。動画を作るAIは使わない。
+<section class="card" id="fuji">
+<p class="tag">1</p>
+<h2>夜の逆さ富士</h2>
+<pre id="p-fuji">Pythonだけで、縦長（1080×1920）・22秒の動画を作って。動画を作るAIは使わない。
 ・上の6割：文字の粒（. : - = + * # % @ など）を色つきで並べて、夜の富士山と、湖に映る逆さ富士を描く
 ・富士山は、傾きがゆるやかで裾が広い形。頂上は少し平らで、雪は上の約3分の1。雪の下のふちはギザギザに垂らす
 ・下の4割：その絵を描いているPythonのコードが、1文字ずつ打ち込まれていく
@@ -63,45 +75,74 @@ footer{color:var(--muted);font-size:.82rem;text-align:center}
 ・動きの部分のコードも、最後の場面として下に打ち込む
 ・numpy と Pillow で1コマずつ描いて、ffmpeg で mp4 に書き出す
 ・できたら、場面を16枚並べた1枚の画像も作って見せて</pre>
-<button id="copy" type="button">頼み方をコピー</button>
-<p class="muted small">Python・numpy・Pillow・ffmpeg が入っていない時は、Claude Code が入れ方を聞いてきます。</p>
-</section>
-
-<section class="card">
-<h2>この頼み方でできた例</h2>
-<img src="rei.jpg" alt="文字の粒で描いた夜の富士山と逆さ富士。下に、それを描くPythonのコードが表示されている" loading="lazy">
-<p class="muted small">何も知らない状態の Claude Code に、上の文だけを渡して作った動画の1場面です。毎回少しずつ違う絵になります。</p>
-</section>
-
-<section class="card">
-<h2>景色を変えるなら</h2>
-<p>「夜の富士山と、湖に映る逆さ富士」の所を変えるだけです。</p>
-<ul>
-<li>満月と、夜の海に映る月の道</li>
-<li>夜桜と、川に流れる花びら</li>
-<li>雪の降る五重塔</li>
-</ul>
-<p class="muted small">順番の所（夜空→星→山…）も、景色に合わせて書きかえると、組み上がり方が自然になります。</p>
-</section>
-
-<section class="card">
-<h2>うまくいかない時</h2>
-<p class="muted small">試したときに実際に出た失敗と、足すと直った一言です。</p>
+<button type="button" data-copy="p-fuji">頼み方をコピー</button>
+<img src="rei.jpg" alt="文字の粒で描いた夜の富士山と逆さ富士。下に、それを描くPythonのコード" loading="lazy">
+<p class="muted small">この文だけで作った動画の1場面。毎回少しずつ違う絵になります。</p>
+<details><summary>うまくいかない時（試したときに出た失敗）</summary>
 <div class="fix"><p><b>山がひし形・針みたいになる</b><br>「傾きがゆるやかで裾が広い形。頂上は少し平ら」と足す</p></div>
 <div class="fix"><p><b>最初の数秒が真っ暗</b><br>「最初の1秒は夜空と星を少し見せる」と足す</p></div>
 <div class="fix"><p><b>最後に絵が動かない</b><br>「動きの部分のコードも、最後に打ち込む」と足す</p></div>
-<p class="muted small">直したい所があれば、できた動画を見ながら「〇〇をもっと△△に」と続けて頼めば直してくれます。</p>
+<p class="muted small">景色を変えるなら「夜の富士山と、湖に映る逆さ富士」の所を、「満月と夜の海」「夜桜と川」「雪の五重塔」などに変えるだけです。</p>
+</details>
 </section>
 
+<section class="card" id="xmas">
+<p class="tag">2</p>
+<h2>クリスマス：月の前を横切るサンタのそり</h2>
+<pre id="p-xmas">Pythonだけで、縦長（1080×1920）・20秒の動画を作って。動画を作るAIは使わない。
+・上の6割：文字の粒（. : - = + * # % @ ^ ~ / \ o など）を色つきで並べて、雪の夜のクリスマスツリーと大きな月を描く
+・下の4割：その絵を描いているPythonのコードが、1文字ずつ打ち込まれていく
+・打ち込まれた部分に対応する物が、上の絵に順番に現れる（夜空と月→ツリーの形→緑→電飾→モールと玉→てっぺんの星→プレゼント→サンタのそり）
+・最後は、サンタのそりとトナカイが光の粒の尾を引いて左から右へ横切る
+・そりとトナカイは形が分かる細かさで描き、月の前を通る時だけ黒いシルエットにする。そりは最後の5秒の間に横切る
+・最初の1秒は夜空と月を少し見せて、真っ暗な時間を作らない
+・下の欄は1行80文字以内、コードは全部で約2500文字以内にする
+・打ち込む時間は15秒、残り5秒は完成した絵が動いている（電飾がまたたく・雪が降る）。動きのコードも最後に打ち込む
+・numpy と Pillow で1コマずつ描いて、ffmpeg で mp4 に書き出す
+・できたら、場面を16枚並べた1枚の画像も作って見せて</pre>
+<button type="button" data-copy="p-xmas">頼み方をコピー</button>
+<img src="rei_xmas.jpg" alt="文字の粒で描いたクリスマスツリーと大きな月。月の前をそりが通る" loading="lazy">
+<p class="muted small">この文だけで作った動画の1場面。毎回少しずつ違う絵になります。</p>
+<details><summary>うまくいかない時（試したときに出た失敗）</summary>
+<div class="fix"><p><b>月の前のそりが、ただの黒い塊になる</b><br>「そりとトナカイは形が分かる細かさで描く」と足す</p></div>
+<div class="fix"><p><b>コードの行が画面からはみ出す・打つのが速すぎて読めない</b><br>「1行80文字以内、全部で約2500文字以内」と足す</p></div>
+</details>
+</section>
+
+<section class="card" id="tree3d">
+<p class="tag">3</p>
+<h2>3Dで回るクリスマスツリー</h2>
+<pre id="p-3d">Pythonだけで、縦長（1080×1920）・22秒の動画を作って。動画を作るAIは使わない。
+・上の6割：3Dの点（数万個）でクリスマスツリーを作り、ゆっくり回しながら、光と影を計算して文字の粒（ .:+*# ）に置き換えて描く。手前の点だけ見える（裏に回った電飾は木に隠れる）
+・1コマ目から雪が降っていて、雪の地面が広がったあと、緑の枝が下の段から上の段へ育つ→金のモール→赤・金・銀の玉→電飾→てっぺんの星→プレゼントの箱、の順に現れる
+・葉や玉の位置・大きさは少しずつばらつかせる（規則正しすぎるとAIっぽく見える）。夜空は深い紺色、電飾の光は暖かくにじませる
+・下の4割：その部品を足していくPythonのコードが、1文字ずつ打ち込まれていく。打たれた部品から上に現れる
+・左上に、回転の角度と、描いている点の数を小さく出す
+・雪の粒は背景を塗らず、手前ほど大きく奥ほど小さく。雪の地面は画面の幅に収まる円盤にする
+・下の欄は1行80文字以内、コードは全部で約2500文字以内にする
+・numpy と Pillow で1コマずつ描いて、ffmpeg で mp4 に書き出す
+・できたら、場面を16枚並べた1枚の画像も作って見せて</pre>
+<button type="button" data-copy="p-3d">頼み方をコピー</button>
+<img src="rei_3d.jpg" alt="3Dの点を文字の粒に置き換えて描いた、電飾と星のついたクリスマスツリー" loading="lazy">
+<p class="muted small">この文だけで作った動画の1場面。毎回少しずつ違う絵になります。</p>
+<details><summary>うまくいかない時（試したときに出た失敗）</summary>
+<div class="fix"><p><b>雪の粒に灰色の四角がつく・地面が画面の端まで広がる</b><br>「雪の粒は背景を塗らず、手前ほど大きく奥ほど小さく。地面は画面の幅に収まる円盤」と足す</p></div>
+<div class="fix"><p><b>木の片側が暗くて見えない</b><br>「どの角度から見ても木全体の形が分かる明るさにして（影側にも補助の光を当てる）」と続けて頼む</p></div>
+<div class="fix"><p><b>全体がざらざらして形がつぶれる</b><br>「文字をもっと小さく、点を細かく」と続けて頼む</p></div>
+</details>
+</section>
+
+<p class="muted small">直したい所があれば、できた動画を見ながら「〇〇をもっと△△に」と続けて頼めば直してくれます。</p>
 <footer>あお</footer>
 </div>
 <script>
-document.getElementById('copy').addEventListener('click',async()=>{
- const t=document.getElementById('prompt').innerText;
- const b=document.getElementById('copy');
- try{await navigator.clipboard.writeText(t);b.textContent='コピーしました';}
- catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='選んだ文を長押しでコピー';}
- setTimeout(()=>b.textContent='頼み方をコピー',2500);
+document.querySelectorAll('button[data-copy]').forEach(b=>{
+ b.addEventListener('click',async()=>{
+  const el=document.getElementById(b.dataset.copy);
+  try{await navigator.clipboard.writeText(el.innerText);b.textContent='コピーしました';}
+  catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='選んだ文を長押しでコピー';}
+  setTimeout(()=>b.textContent='頼み方をコピー',2500);
+ });
 });
 </script>
 </body>
